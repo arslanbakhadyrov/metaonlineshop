@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Категория: {{ category.name }}</h1>
+
+<div class="row">
+    {% for product in products %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top" style="height: 250px; object-fit: cover;" alt="{{ product.name }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">{{ product.description|truncatewords:12 }}</p>
+                    <p><strong>{{ product.price }} сум</strong></p>
+                    <a href="{% url 'product_detail' product.id %}" class="btn btn-dark">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>В этой категории товаров пока нет.</p>
+    {% endfor %}
+</div>
+{% endblock %}
